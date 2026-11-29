@@ -1,0 +1,14 @@
+.git
+.claude
+.firebase
+**/node_modules
+**/.env
+deploy.env.yaml
+server/.data
+server/test
+server/scripts
+scripts
+web/*
+!web/package.json
+*.pdf
+*.xlsx
