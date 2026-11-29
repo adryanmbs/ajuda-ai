@@ -503,6 +503,27 @@ a:hover { color: var(--roxo-escuro); }
 .campo textarea:hover { border-color: var(--linha-forte); }
 .campo input:focus,
 .campo textarea:focus { outline: none; border-color: var(--roxo); box-shadow: 0 0 0 3px var(--roxo-claro); }
+.campo__rotulo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.campo__rotulo a { font-size: var(--t-1); font-weight: 600; }
+.senha { position: relative; }
+.campo .senha input { padding-right: 3.25rem; }
+.senha__ver {
+  position: absolute;
+  top: 50%;
+  right: 0.3rem;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--pedra);
+  cursor: pointer;
+}
+.senha__ver:hover { color: var(--roxo); background: var(--roxo-claro); }
 .obrigatorio { color: var(--roxo); font-weight: 700; }
 .nota-obrigatorios { font-size: var(--t-1); color: var(--pedra); margin: 0; }
 .campo__dica { font-size: var(--t-1); color: var(--pedra); margin: 0; }
@@ -662,27 +683,6 @@ a:hover { color: var(--roxo-escuro); }
 .acesso__form h1 { font-size: var(--t3); margin-bottom: 1.5rem; }
 .acesso__campos { display: flex; flex-direction: column; gap: 1.1rem; }
 .acesso__campos .aviso { margin: 0; }
-.acesso__rotulo { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
-.acesso__rotulo a { font-size: var(--t-1); font-weight: 600; }
-.acesso__senha { position: relative; }
-.acesso__senha input { width: 100%; padding-right: 3.25rem; }
-.acesso__ver {
-  position: absolute;
-  top: 50%;
-  right: 0.35rem;
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 6px;
-  background: none;
-  color: var(--pedra);
-  cursor: pointer;
-}
-.acesso__ver:hover { color: var(--roxo); background: var(--roxo-claro); }
 .acesso__entrar { width: 100%; margin-top: 0.35rem; }
 .acesso__criar { margin: 1.5rem 0 0; padding-top: 1.25rem; border-top: 1px solid var(--linha); color: var(--pedra); text-align: center; }
 .acesso__criar a { font-weight: 700; }
