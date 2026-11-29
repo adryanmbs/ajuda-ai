@@ -16,6 +16,28 @@ function Icone() {
   );
 }
 
+// Flores de ipê-amarelo soltas no canto do rodapé, no mesmo desenho do ícone.
+const FLORES = [
+  { x: 150, y: 46, t: 84, g: 10 },
+  { x: 66, y: 112, t: 52, g: -24 },
+  { x: 196, y: 150, t: 60, g: 34 },
+];
+
+function FloresRodape() {
+  return (
+    <svg className="rodape__flores" viewBox="0 0 220 200" aria-hidden="true" focusable="false">
+      {FLORES.map(({ x, y, t, g }) => (
+        <g key={`${x}-${y}`} transform={`translate(${x - t / 2} ${y - t / 2}) scale(${t / 32}) rotate(${g} 16 16.4)`}>
+          {[0, 72, 144, 216, 288].map((a) => (
+            <ellipse key={a} cx="16" cy="9.6" rx="4.3" ry="5.6" fill="#F5B81B" transform={`rotate(${a} 16 16.4)`} />
+          ))}
+          <circle cx="16" cy="16.4" r="3.4" fill="#561F54" />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const iniciais = (nome = '') =>
   nome.trim().split(/\s+/).slice(0, 2).map((p) => p[0]?.toUpperCase()).join('') || '?';
 
@@ -165,8 +187,27 @@ export default function Layout() {
         <Outlet />
       </main>
       <footer className="rodape">
-        <p>Ajuda Aí é um projeto do curso de Sistemas de Informação da UFOP.</p>
-        <Link to="/privacidade">Política de privacidade</Link>
+        <FloresRodape />
+        <div className="rodape__dentro">
+          <div>
+            <Link to="/" className="marca marca--rodape" aria-label="Ajuda Aí, página inicial">
+              <Icone />
+              Ajuda Aí
+            </Link>
+          </div>
+          <nav className="rodape__nav" aria-label="Rodapé">
+            <ul>
+              <li><Link to="/">Demandas abertas</Link></li>
+              {!usuario && <li><Link to="/cadastro">Criar conta</Link></li>}
+              {usuario?.tipo === 'INSTITUICAO' && <li><Link to="/demandas/nova">Publicar demanda</Link></li>}
+              {usuario?.tipo === 'VOLUNTARIO' && <li><Link to="/minhas-inscricoes">Minhas inscrições</Link></li>}
+              <li><Link to="/privacidade">Política de privacidade</Link></li>
+            </ul>
+          </nav>
+        </div>
+        <div className="rodape__base">
+          <p>Ajuda Aí é um projeto da disciplina Projeto Integrador II do curso de Sistemas de Informação da UFOP.</p>
+        </div>
       </footer>
     </>
   );
