@@ -5,8 +5,23 @@ import { useAuth } from '../auth.jsx';
 import { useTitulo } from '../hooks.js';
 import { Aviso, Campo, CampoSenha, NotaObrigatorios, Obrigatorio, aoMudar } from '../components/ui.jsx';
 import { destinoSeguro, inicioDo } from './Entrar.jsx';
+import { PADRAO_TELEFONE, mascaraTelefone } from '../formato.js';
 
 export function CamposPerfil({ tipo, dados, onChange }) {
+  // O telefone passa pela máscara antes de chegar ao formulário.
+  const telefone = {
+    name: 'contato',
+    type: 'tel',
+    autoComplete: 'tel',
+    required: true,
+    maxLength: 15,
+    pattern: PADRAO_TELEFONE,
+    title: 'Digite o DDD e o número, por exemplo (31) 98765-4321.',
+    placeholder: '(31) 98765-4321',
+    value: mascaraTelefone(dados.contato),
+    onChange: (e) => onChange({ target: { name: 'contato', type: 'tel', value: mascaraTelefone(e.target.value) } }),
+  };
+
   if (tipo === 'instituicao') {
     return (
       <>
@@ -23,7 +38,7 @@ export function CamposPerfil({ tipo, dados, onChange }) {
           onChange={onChange}
         />
         <Campo rotulo="Área de atuação" name="area_atuacao" required maxLength={120} placeholder="Ex.: Educação, Saúde, Meio ambiente" value={dados.area_atuacao} onChange={onChange} />
-        <Campo rotulo="Telefone ou WhatsApp" name="contato" type="tel" autoComplete="tel" required maxLength={120} value={dados.contato} onChange={onChange} />
+        <Campo rotulo="Telefone ou WhatsApp" {...telefone} />
       </>
     );
   }
@@ -32,14 +47,8 @@ export function CamposPerfil({ tipo, dados, onChange }) {
       <Campo rotulo="Seu nome" name="nome" autoComplete="name" required maxLength={120} value={dados.nome} onChange={onChange} />
       <Campo
         rotulo="Telefone ou WhatsApp"
-        name="contato"
-        type="tel"
-        autoComplete="tel"
-        required
-        maxLength={120}
         dica="Só a instituição das demandas em que você se inscrever vê este número."
-        value={dados.contato}
-        onChange={onChange}
+        {...telefone}
       />
       <Campo
         rotulo="Áreas de interesse (opcional)"

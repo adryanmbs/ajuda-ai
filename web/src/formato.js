@@ -25,6 +25,17 @@ export function mascaraData(valor) {
   return [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('/');
 }
 
+// Telefone brasileiro enquanto a pessoa digita: "31987654321" -> "(31) 98765-4321"; fixo com 10 dígitos -> "(31) 3551-0000".
+export function mascaraTelefone(valor = '') {
+  const d = valor.replace(/\D/g, '').slice(0, 11);
+  if (d.length <= 2) return d && `(${d}`;
+  const ddd = `(${d.slice(0, 2)}) `;
+  if (d.length <= 6) return ddd + d.slice(2);
+  if (d.length <= 10) return `${ddd}${d.slice(2, 6)}-${d.slice(6)}`;
+  return `${ddd}${d.slice(2, 7)}-${d.slice(7)}`;
+}
+export const PADRAO_TELEFONE = '\\(\\d{2}\\) \\d{4,5}-\\d{4}';
+
 // "1430" -> "14:30"
 export function mascaraHora(valor) {
   const d = valor.replace(/\D/g, '').slice(0, 4);
