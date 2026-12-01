@@ -54,6 +54,10 @@ O Express serve a API em `/api` e o site compilado no mesmo endereço. As tabela
 automaticamente na primeira execução (`server/src/schema.sql`). Variáveis disponíveis em
 [server/.env.example](server/.env.example).
 
+Versão publicada: https://ajuda-ai-2b624.web.app. O site fica no Firebase Hosting
+(`firebase.json`, que repassa `/api` para a API) e a API no Google Cloud Run (`Dockerfile`),
+com PostgreSQL no Supabase. As variáveis de produção ficam só no Cloud Run, nunca no repositório.
+
 ## Estrutura
 
 ```
