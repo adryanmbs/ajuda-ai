@@ -9,6 +9,15 @@ import { Aviso } from '../components/ui.jsx';
 export const destinoSeguro = (volta) => (volta?.startsWith('/') && !volta.startsWith('//') ? volta : null);
 export const inicioDo = (usuario) => (usuario.tipo === 'INSTITUICAO' ? '/painel' : '/');
 
+// Ignora o "volta" que leva a uma página do outro tipo de conta (ex.: voluntário voltando ao Painel).
+const SO_INSTITUICAO = /^\/(painel|demandas\/nova|demandas\/[^/]+\/(editar|inscritos))(\/|$|\?)/;
+const SO_VOLUNTARIO = /^\/minhas-inscricoes(\/|$|\?)/;
+export function destinoApos(usuario, volta) {
+  if (!volta) return inicioDo(usuario);
+  const proibida = usuario.tipo === 'INSTITUICAO' ? SO_VOLUNTARIO : SO_INSTITUICAO;
+  return proibida.test(volta) ? inicioDo(usuario) : volta;
+}
+
 // Olho aberto: a senha está escondida e o clique mostra. Riscado: a senha está à mostra e o clique esconde.
 function Olho({ aberto }) {
   return (
@@ -32,7 +41,7 @@ export default function Entrar() {
   const [erro, setErro] = useState(null);
   const [enviando, setEnviando] = useState(false);
 
-  if (usuario) return <Navigate to={volta || inicioDo(usuario)} replace />;
+  if (usuario) return <Navigate to={destinoApos(usuario, volta)} replace />;
 
   const mudar = (e) => setDados((d) => ({ ...d, [e.target.name]: e.target.value }));
 
@@ -43,7 +52,7 @@ export default function Entrar() {
     try {
       const resposta = await api('/auth/login', { metodo: 'POST', corpo: dados });
       entrar(resposta);
-      navegar(volta || inicioDo(resposta.usuario), { replace: true });
+      navegar(destinoApos(resposta.usuario, volta), { replace: true });
     } catch (e) {
       setErro(e.message);
       setEnviando(false);

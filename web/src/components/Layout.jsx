@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '../auth.jsx';
 
 function Icone() {
@@ -59,8 +59,7 @@ function linksDe(usuario) {
 }
 
 function MenuConta({ usuario, links }) {
-  const { sair } = useAuth();
-  const navegar = useNavigate();
+  const { encerrarSessao } = useAuth();
   const { pathname } = useLocation();
   const [aberto, setAberto] = useState(false);
   const raiz = useRef(null);
@@ -88,11 +87,6 @@ function MenuConta({ usuario, links }) {
       document.removeEventListener('keydown', tecla);
     };
   }, [aberto]);
-
-  function terminarSessao() {
-    sair();
-    navegar('/', { replace: true });
-  }
 
   const instituicao = usuario.tipo === 'INSTITUICAO';
 
@@ -141,7 +135,7 @@ function MenuConta({ usuario, links }) {
               </li>
             )}
             <li>
-              <button type="button" className="conta__sair" onClick={terminarSessao}>
+              <button type="button" className="conta__sair" onClick={encerrarSessao}>
                 Sair
               </button>
             </li>

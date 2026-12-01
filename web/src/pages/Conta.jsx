@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useTitulo } from '../hooks.js';
@@ -8,8 +8,7 @@ import { CamposPerfil } from './Cadastro.jsx';
 
 export default function Conta() {
   useTitulo('Minha conta');
-  const { usuario, atualizarUsuario, sair } = useAuth();
-  const navegar = useNavigate();
+  const { usuario, atualizarUsuario, encerrarSessao } = useAuth();
   const [dados, setDados] = useState(usuario);
   const [aviso, setAviso] = useState(null);
   const [enviando, setEnviando] = useState(false);
@@ -49,8 +48,7 @@ export default function Conta() {
     if (!window.confirm(aviso)) return;
     try {
       await api('/me', { metodo: 'DELETE' });
-      sair();
-      navegar('/', { replace: true });
+      encerrarSessao();
     } catch (e) {
       setAviso({ tipo: 'erro', texto: e.message });
     }

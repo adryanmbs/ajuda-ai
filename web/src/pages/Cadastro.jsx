@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useTitulo } from '../hooks.js';
 import { Aviso, Campo, NotaObrigatorios, Obrigatorio, aoMudar } from '../components/ui.jsx';
-import { destinoSeguro, inicioDo } from './Entrar.jsx';
+import { destinoApos, destinoSeguro, inicioDo } from './Entrar.jsx';
 
 export function CamposPerfil({ tipo, dados, onChange }) {
   if (tipo === 'instituicao') {
@@ -88,7 +88,7 @@ export default function Cadastro() {
     try {
       const resposta = await api(`/auth/cadastro/${tipo}`, { metodo: 'POST', corpo });
       entrar(resposta);
-      navegar(tipo === 'instituicao' ? '/painel' : volta || '/', { replace: true });
+      navegar(destinoApos(resposta.usuario, volta), { replace: true });
     } catch (e) {
       setErro(e.message);
       setEnviando(false);
