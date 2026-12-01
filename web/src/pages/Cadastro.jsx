@@ -4,7 +4,7 @@ import { api } from '../api.js';
 import { useAuth } from '../auth.jsx';
 import { useTitulo } from '../hooks.js';
 import { Aviso, Campo, CampoSenha, NotaObrigatorios, Obrigatorio, aoMudar } from '../components/ui.jsx';
-import { destinoSeguro, inicioDo } from './Entrar.jsx';
+import { destinoApos, destinoSeguro, inicioDo } from './Entrar.jsx';
 import { PADRAO_TELEFONE, mascaraTelefone } from '../formato.js';
 
 export function CamposPerfil({ tipo, dados, onChange }) {
@@ -97,7 +97,7 @@ export default function Cadastro() {
     try {
       const resposta = await api(`/auth/cadastro/${tipo}`, { metodo: 'POST', corpo });
       entrar(resposta);
-      navegar(tipo === 'instituicao' ? '/painel' : volta || '/', { replace: true });
+      navegar(destinoApos(resposta.usuario, volta), { replace: true });
     } catch (e) {
       setErro(e.message);
       setEnviando(false);

@@ -8,7 +8,8 @@ Arthur Quintanilha Duarte e Adryan Martins Batista dos Santos.
 - API REST: Node.js + Express (`server/`)
 - Banco: PostgreSQL (ou PGlite, o Postgres embutido, quando `DATABASE_URL` não está definido)
 
-O planejamento (arquitetura, rotas, telas e direção visual) está em [PLANEJAMENTO.md](PLANEJAMENTO.md).
+O planejamento (arquitetura, rotas, telas e direção visual) está em [PLANEJAMENTO.md](PLANEJAMENTO.md)
+e o plano de implantação em [docs/implantacao/PLANO_IMPLANTACAO.md](docs/implantacao/PLANO_IMPLANTACAO.md).
 
 ## Rodar em desenvolvimento
 
@@ -53,6 +54,10 @@ NODE_ENV=production JWT_SECRET=... DATABASE_URL=... npm start
 O Express serve a API em `/api` e o site compilado no mesmo endereço. As tabelas são criadas
 automaticamente na primeira execução (`server/src/schema.sql`). Variáveis disponíveis em
 [server/.env.example](server/.env.example).
+
+Versão publicada: https://ajuda-ai-2b624.web.app. O site fica no Firebase Hosting
+(`firebase.json`, que repassa `/api` para a API) e a API no Google Cloud Run (`Dockerfile`),
+com PostgreSQL no Supabase. As variáveis de produção ficam só no Cloud Run, nunca no repositório.
 
 ## Estrutura
 

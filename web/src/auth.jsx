@@ -26,6 +26,14 @@ export function AuthProvider({ children }) {
     atualizarUsuario(usuario);
   }, [atualizarUsuario]);
 
+  // Saída pedida pela pessoa: limpa a sessão e recarrega na página inicial, com a URL limpa.
+  // Sem o recarregamento, a página protegida aberta redirecionaria para /entrar?volta=... .
+  const encerrarSessao = useCallback(() => {
+    salvarToken(null);
+    localStorage.removeItem(CHAVE_USUARIO);
+    window.location.replace('/');
+  }, []);
+
   const sair = useCallback(() => {
     salvarToken(null);
     atualizarUsuario(null);
@@ -39,7 +47,7 @@ export function AuthProvider({ children }) {
   }, [atualizarUsuario, sair]);
 
   return (
-    <AuthContext.Provider value={{ usuario, entrar, sair, atualizarUsuario }}>
+    <AuthContext.Provider value={{ usuario, entrar, sair, encerrarSessao, atualizarUsuario }}>
       {children}
     </AuthContext.Provider>
   );
