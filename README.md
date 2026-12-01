@@ -8,7 +8,8 @@ Arthur Quintanilha Duarte e Adryan Martins Batista dos Santos.
 - API REST: Node.js + Express (`server/`)
 - Banco: PostgreSQL (ou PGlite, o Postgres embutido, quando `DATABASE_URL` não está definido)
 
-O planejamento (arquitetura, rotas, telas e direção visual) está em [PLANEJAMENTO.md](PLANEJAMENTO.md).
+O planejamento (arquitetura, rotas, telas e direção visual) está em [PLANEJAMENTO.md](PLANEJAMENTO.md)
+e o plano de implantação em [docs/implantacao/PLANO_IMPLANTACAO.md](docs/implantacao/PLANO_IMPLANTACAO.md).
 
 ## Rodar em desenvolvimento
 
